@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>OpenAI Docker Client</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 2em; }
+    textarea { width: 100%; height: 100px; }
+    pre { background: #f0f0f0; padding: 1em; white-space: pre-wrap; }
+    button { margin-top: 1em; padding: 0.5em 1em; }
+  </style>
+</head>
+<body>
+  <h1>Frage OpenAI</h1>
+  <textarea id="prompt" placeholder="Deine Frage an OpenAI..."></textarea>
+  <br>
+  <button onclick="askOpenAI()">Senden</button>
+
+  <h2>Antwort:</h2>
+  <pre id="response"></pre>
+
+  <script>
+    async function askOpenAI() {
+      const prompt = document.getElementById("prompt").value;
+      const res = await fetch("http://localhost:5000/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt })
+      });
+      const data = await res.json();
+      document.getElementById("response").textContent = data.response || data.error;
+    }
+  </script>
+</body>
+</html>
